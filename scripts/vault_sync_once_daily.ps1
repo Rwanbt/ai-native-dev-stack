@@ -19,11 +19,11 @@ $implementation = Join-Path $scriptDir "vault_sync_once_daily.py"
 $python = $null
 foreach ($candidate in @("python", "python3", "py")) {
     if (-not (Get-Command $candidate -ErrorAction SilentlyContinue)) { continue }
-    & $candidate -c "import sys; sys.exit(0 if sys.version_info >= (3, 8) else 1)" 2>$null
+    & $candidate -c "import sys; sys.exit(0 if sys.version_info >= (3, 15) else 1)" 2>$null
     if ($LASTEXITCODE -eq 0) { $python = $candidate; break }
 }
 if (-not $python) {
-    Write-Error "No working Python 3.8+ found — vault NOT synced."
+    Write-Error "No working Python 3.15+ found — vault NOT synced."
     exit 1
 }
 

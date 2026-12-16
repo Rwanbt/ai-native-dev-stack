@@ -18,16 +18,10 @@ CANDIDATES=(
     "py"
 
     # Windows: standard user installs (generic paths — no hardcoded username)
-    "$LOCALAPPDATA/Programs/Python/Python313/python.exe"
-    "$LOCALAPPDATA/Programs/Python/Python312/python.exe"
-    "$LOCALAPPDATA/Programs/Python/Python311/python.exe"
-    "$LOCALAPPDATA/Programs/Python/Python310/python.exe"
-    "$LOCALAPPDATA/Programs/Python/Python39/python.exe"
+    "$LOCALAPPDATA/Programs/Python/Python315/python.exe"
 
     # Windows: system-wide installs
-    "/c/Python313/python.exe"
-    "/c/Python312/python.exe"
-    "/c/Python311/python.exe"
+    "/c/Python315/python.exe"
 
     # Conda / Miniconda / Miniforge
     "$HOME/miniconda3/bin/python3"
@@ -50,14 +44,14 @@ CANDIDATES=(
 
 for PY in "${CANDIDATES[@]}"; do
     [ -z "$PY" ] && continue
-    # Require Python >= 3.8 and verify the interpreter actually runs
+    # Require Python >= 3.15 and verify the interpreter actually runs
     # (skips Microsoft Store stubs and broken installs)
-    if "$PY" -c "import sys; assert sys.version_info >= (3, 8)" >/dev/null 2>&1; then
+    if "$PY" -c "import sys; assert sys.version_info >= (3, 15)" >/dev/null 2>&1; then
         echo "$PY"
         exit 0
     fi
 done
 
-# No working Python 3.8+ found.
+# No working Python 3.15+ found.
 # Add PYTHON_BIN to tools/ai_docs/config.sh to point to your interpreter.
 exit 1

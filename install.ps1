@@ -26,18 +26,18 @@ $ErrorActionPreference = "Stop"
 $scriptDir = Split-Path -Parent $MyInvocation.MyCommand.Path
 $installer = Join-Path $scriptDir "install.py"
 
-# The lifecycle CLI needs 3.11+; the AI-docs tooling it installs still runs on
-# 3.8+. Only the interpreter that runs the CLI is gated here.
+# The lifecycle CLI needs 3.15+ (the latest stable Python line); only the
+# interpreter that runs the CLI is gated here.
 $python = $null
 foreach ($candidate in @("python", "python3", "py")) {
     $command = Get-Command $candidate -ErrorAction SilentlyContinue
     if (-not $command) { continue }
-    & $candidate -c "import sys; sys.exit(0 if sys.version_info >= (3, 11) else 1)" 2>$null
+    & $candidate -c "import sys; sys.exit(0 if sys.version_info >= (3, 15) else 1)" 2>$null
     if ($LASTEXITCODE -eq 0) { $python = $candidate; break }
 }
 
 if (-not $python) {
-    Write-Error "No working Python 3.11+ found. Install Python from python.org and re-run."
+    Write-Error "No working Python 3.15+ found. Install Python from python.org and re-run."
     exit 1
 }
 

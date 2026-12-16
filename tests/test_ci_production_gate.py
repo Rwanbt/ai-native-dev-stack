@@ -24,9 +24,8 @@ STACK = Path(__file__).resolve().parents[1]
 WORKFLOW = STACK / ".github" / "workflows" / "ci.yml"
 
 # Jobs that intentionally do not block a merge:
-#   production-gate    — the gate itself, not a dependency of itself;
-#   test-legacy-python — Python 3.8 is best-effort by documented contract.
-EXEMPT_JOBS = frozenset({"production-gate", "test-legacy-python"})
+#   production-gate — the gate itself, not a dependency of itself.
+EXEMPT_JOBS = frozenset({"production-gate"})
 
 
 def _job_ids(text: str) -> list[str]:
@@ -69,12 +68,6 @@ class ProductionGateWorkflow(unittest.TestCase):
                          "every blocking job must be in the gate, and only those")
         for job in needs:
             self.assertIn(job, self.jobs, f"the gate needs an unknown job: {job}")
-
-    def test_legacy_python_is_best_effort_and_outside_the_gate(self):
-        legacy = _job_block(self.text, "test-legacy-python")
-        self.assertIn("continue-on-error: true", legacy)
-        self.assertIn('"3.8"', legacy)
-        self.assertNotIn("test-legacy-python", self.block)
 
 
 class ProductionGateLogic(unittest.TestCase):

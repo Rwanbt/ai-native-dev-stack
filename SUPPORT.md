@@ -5,7 +5,7 @@
 | Surface | Supported |
 |---|---|
 | Installation | The pinned GitHub release tag (current), or a checkout + `install.py`. PyPI is wired and gated but not yet published: it needs a one-time Trusted Publisher setup on the PyPI account (`docs/RELEASING.md`). |
-| Python | 3.11+ for the lifecycle CLI; the AI-docs tooling installed into a project runs on 3.8+ |
+| Python | 3.15+ (latest stable line; CI runs 3.15) |
 | Operating systems | Linux, macOS and Windows (CI exercises all three) |
 | Profiles | Standard; Verified (adds governed Work Contracts and deterministic verification) |
 | Harnesses | Claude Code, Codex, OpenCode, Cursor, Gemini CLI, MiniMax/Mavis — for the shared method, skills and hooks |
@@ -34,7 +34,7 @@ Open a GitHub issue with **exactly this**, and nothing else:
 ```
 ainative --version            # version(s)
 OS:                           # e.g. Windows 11, Ubuntu 24.04, macOS 15
-Python:                       # e.g. 3.11.9
+Python:                       # e.g. 3.15.3
 ainative doctor --json        # paste the JSON (redact paths that contain your name)
 the exact command you ran
 its output, with any token or credential replaced by <redacted>

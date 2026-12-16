@@ -617,7 +617,7 @@ Repository: https://github.com/Rwanbt/ai-native-dev-stack
 
 PREREQUISITES
   - Git repository (required)
-  - Python 3.8+     (required for AI_SUMMARY generation)
+  - Python 3.15+     (required for AI_SUMMARY generation)
   - Claude Code     (required for /verify-ai-docs skill)
   - graphify        (recommended for dependency graph)
   - Obsidian        (recommended for memory vault)
