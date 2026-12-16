@@ -22,7 +22,7 @@ jobs:
       - name: Setup Python
         uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7
         with:
-          python-version: '3.11'
+          python-version: '3.15'
       - name: Install pyyaml
         run: pip install pyyaml
       - name: Validate JSON schemas
@@ -62,7 +62,7 @@ jobs:
       - name: Setup Python
         uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7
         with:
-          python-version: '3.11'
+          python-version: '3.15'
       - name: Run critic tests
         working-directory: stack/agents/anti-debt
         run: python3 tests/test_critic_blocks_hallucinations.py
@@ -79,7 +79,7 @@ jobs:
       - name: Setup Python
         uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7
         with:
-          python-version: '3.11'
+          python-version: '3.15'
       - name: "Syntax check (all Python: tools, kg, skills)"
         working-directory: stack/agents/anti-debt
         run: |
@@ -101,7 +101,7 @@ jobs:
       - name: Setup Python
         uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7
         with:
-          python-version: '3.11'
+          python-version: '3.15'
       - name: Install ruff
         run: pip install ruff
       - name: Run scan quality test
@@ -127,7 +127,7 @@ jobs:
       - name: Setup Python
         uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7
         with:
-          python-version: '3.11'
+          python-version: '3.15'
       - name: Run Layer 0 tests
         working-directory: stack/agents/anti-debt
         run: |
@@ -151,7 +151,7 @@ jobs:
       - name: Setup Python
         uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7
         with:
-          python-version: '3.11'
+          python-version: '3.15'
       - name: Run Layer 1+2 tests
         working-directory: stack/agents/anti-debt
         run: python3 tests/test_layer12.py
@@ -164,7 +164,7 @@ jobs:
       - name: Setup Python
         uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7
         with:
-          python-version: '3.11'
+          python-version: '3.15'
       - name: Run adapter tests
         working-directory: stack/agents/anti-debt
         run: python3 tests/test_adapters.py
@@ -177,7 +177,7 @@ jobs:
       - name: Setup Python
         uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7
         with:
-          python-version: '3.11'
+          python-version: '3.15'
       - name: Run Layer 3 V1.2 tests
         working-directory: stack/agents/anti-debt
         run: python3 tests/test_skills_v12.py
@@ -190,7 +190,7 @@ jobs:
       - name: Setup Python
         uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7
         with:
-          python-version: '3.11'
+          python-version: '3.15'
       - name: Run Layer 4+6+7 tests
         working-directory: stack/agents/anti-debt
         run: python3 tests/test_layer47.py
@@ -203,7 +203,7 @@ jobs:
       - name: Setup Python
         uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7
         with:
-          python-version: '3.11'
+          python-version: '3.15'
       - name: Run LLM judge tests
         working-directory: stack/agents/anti-debt
         run: python3 -m unittest tests/test_llm_judge.py
@@ -216,7 +216,7 @@ jobs:
       - name: Setup Python
         uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7
         with:
-          python-version: '3.11'
+          python-version: '3.15'
       - name: Validate production_mining.py syntax and imports
         working-directory: stack/agents/anti-debt
         run: python3 -c "import ast; ast.parse(open('tools/production_mining.py').read())"
@@ -232,7 +232,7 @@ jobs:
       - name: Setup Python
         uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7
         with:
-          python-version: '3.11'
+          python-version: '3.15'
       - name: Run scan_periodic + dashboard
         working-directory: stack/agents/anti-debt
         run: |

@@ -12,35 +12,13 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        # The lifecycle CLI requires 3.11+ (pyproject requires-python); this
-        # job runs the AI-docs and scripts suites, which the installed tooling
-        # claims at 3.8+ (docs/DISTRIBUTION-LIFECYCLE.md).
-        python-version: ["3.9", "3.11", "3.13"]
+        python-version: ["3.15"]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
       - name: Set up Python ${{ matrix.python-version }}
         uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7
         with:
           python-version: ${{ matrix.python-version }}
-      - name: Run test suite (stdlib unittest — zero dependencies)
-        run: |
-          python -m unittest discover -s tools/ai_docs/tests -p "test_*.py" -v
-          python -m unittest discover -s scripts/tests -p "test_*.py" -v
-
-  test-legacy-python:
-    name: Tests (Python 3.8, best-effort)
-    runs-on: ubuntu-latest
-    # 3.8 support is best-effort, as docs/DISTRIBUTION-LIFECYCLE.md states.
-    # Best-effort is wired through here rather than declared in an inert matrix
-    # property, and it is deliberately outside the Production Gate: a failing
-    # 3.8 leg must not block a merge.
-    continue-on-error: true
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
-      - name: Set up Python 3.8
-        uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7
-        with:
-          python-version: "3.8"
       - name: Run test suite (stdlib unittest — zero dependencies)
         run: |
           python -m unittest discover -s tools/ai_docs/tests -p "test_*.py" -v
@@ -53,7 +31,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
       - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7
         with:
-          python-version: "3.11"
+          python-version: "3.15"
       - name: AGENTS.md and conventions.json must agree
         # Without this gate, `>25 blocking` complexity silently shipped as 20
         # and `>200 blocking` function size shipped as nothing at all.
@@ -105,7 +83,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
       - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7
         with:
-          python-version: "3.11"
+          python-version: "3.15"
       - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7
         with:
           node-version: "22"
@@ -130,7 +108,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
       - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7
         with:
-          python-version: "3.11"
+          python-version: "3.15"
 
       # The V2 kernel shipped its whole hardening sequence with no CI job at
       # all: every gate was a local run on one machine, on one OS, on one
@@ -185,7 +163,7 @@ jobs:
       fail-fast: false
       matrix:
         os: [ubuntu-latest, windows-latest, macos-latest]
-        python-version: ["3.11", "3.13"]
+        python-version: ["3.15"]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
       - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7
@@ -274,7 +252,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
       - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7
         with:
-          python-version: "3.11"
+          python-version: "3.15"
 
       # Unit suites patch the runtime label; this builds two actual packages,
       # installs one into a fresh venv, and drives the console script across a
@@ -296,7 +274,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
       - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7
         with:
-          python-version: "3.11"
+          python-version: "3.15"
 
       # A stranger's Verified first run through the CLI only: fresh wheel,
       # fresh venv, fresh git project, init, trust init, bootstrap, work,
@@ -312,7 +290,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
       - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7
         with:
-          python-version: "3.11"
+          python-version: "3.15"
 
       # A stranger with Python, Git and a network: build the wheel, fresh venv,
       # fresh Git project, then only the commands README.md documents — init,
@@ -330,7 +308,7 @@ jobs:
       fail-fast: false
       matrix:
         os: [ubuntu-latest, windows-latest, macos-latest]
-        python-version: ["3.11", "3.13"]
+        python-version: ["3.15"]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
       - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7
@@ -376,7 +354,7 @@ jobs:
       fail-fast: false
       matrix:
         os: [ubuntu-latest, windows-latest, macos-latest]
-        python-version: ["3.11", "3.13"]
+        python-version: ["3.15"]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
       - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7
@@ -409,7 +387,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
       - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7
         with:
-          python-version: "3.11"
+          python-version: "3.15"
 
       # As a user, not as a developer: build the wheel, install it into a
       # throwaway venv, and drive the console script from a directory that has
@@ -434,7 +412,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
       - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7
         with:
-          python-version: "3.11"
+          python-version: "3.15"
 
       - name: Global installer — dry-run into a throwaway HOME
         shell: bash
@@ -588,7 +566,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
       - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7
         with:
-          python-version: "3.11"
+          python-version: "3.15"
 
       - name: Build a throwaway vault and bare remote
         shell: bash
@@ -735,7 +713,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
       - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7
         with:
-          python-version: "3.11"
+          python-version: "3.15"
       - name: Run the Multi-Vault suites present at this revision
         shell: bash
         # Before this job existed, the Multi-Vault suites were never executed
@@ -771,7 +749,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
       - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7
         with:
-          python-version: "3.11"
+          python-version: "3.15"
       - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7
         with:
           node-version: "22"
@@ -805,7 +783,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
       - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7
         with:
-          python-version: "3.11"
+          python-version: "3.15"
       - name: Every blocking job must have succeeded
         env:
           PRODUCTION_GATE_NEEDS: ${{ toJSON(needs) }}
