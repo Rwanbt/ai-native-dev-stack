@@ -12,7 +12,7 @@
 | Tests | `coverage.py`, `cargo tarpaulin`, `jest --coverage` |
 
 ### Python
-- Python 3.11+ (le core tourne en stdlib, pas de dépendances tierces)
+- Python 3.15+ (le core tourne en stdlib, pas de dépendances tierces)
 
 ## Installation par CLI agent
 

@@ -653,13 +653,13 @@ A value that is not SemVer is refused rather than ordered as text.
 
 | Surface | Supported | Tested in CI |
 |---|---|---|
-| Lifecycle CLI (`ainative`) | 3.11+ | 3.11, 3.13 on Linux / Windows / macOS |
-| Verified Work Plane runtime | 3.11+ | 3.11 on Linux / Windows |
-| AI-docs tooling installed into a project | 3.8+ | 3.9, 3.11, 3.13 (3.8 best-effort) |
+| Lifecycle CLI (`ainative`) | 3.15+ | 3.15 on Linux / Windows / macOS |
+| Verified Work Plane runtime | 3.15+ | 3.15 on Linux / Windows |
+| AI-docs tooling installed into a project | 3.15+ | 3.15 |
 
-The bootstrap wrappers gate on 3.11 for the CLI, and re-check the answer
-`find_python.sh` gives them, because that helper was written for the 3.8+
-tooling it installs.
+The bootstrap wrappers gate on 3.15 for the CLI, and re-check the answer
+`find_python.sh` gives them. CI runs the latest stable Python line (3.15);
+older interpreters are no longer supported or tested.
 
 ---
 

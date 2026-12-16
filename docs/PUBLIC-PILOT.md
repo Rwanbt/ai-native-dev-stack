@@ -1,7 +1,7 @@
 # Public pilot — tomorrow's colleague test, as an executable document
 
 This is the test to hand to a colleague. It takes 20–30 minutes and needs only
-Python 3.11+, Git and a network connection. Everything printed below is a
+Python 3.15+, Git and a network connection. Everything printed below is a
 command to run; nothing needs the repository, and no step is hidden.
 
 The pilot has two halves. **Standard** is the baseline every colleague should
@@ -10,7 +10,7 @@ in the feedback form at the end — including the failures.
 
 ## Prerequisites
 
-- Python 3.11+ (`python --version`)
+- Python 3.15+ (`python --version`)
 - Git (`git --version`)
 - A network connection (the install and `ainative update check` use it)
 - An AI harness is *not required* for the test; if you use Claude Code, the

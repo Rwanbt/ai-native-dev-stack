@@ -12,7 +12,7 @@ puis appelle `generate_ai_summary.py` pour régénérer le `AI_SUMMARY.md` du mo
 
 ## Dépendances
 
-- Python ≥ 3.8 (stdlib uniquement)
+- Python ≥ 3.15 (stdlib uniquement)
 - Scripts AI Native Dev Stack: `tools/ai_docs/update_on_edit.py`, `tools/ai_docs/generate_ai_summary.py`
 
 ## Installation par agent

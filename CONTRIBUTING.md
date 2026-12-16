@@ -75,14 +75,14 @@ chore/short-name        # truly trivial, no issue required
 All suites are stdlib `unittest`, zero dependencies:
 
 ```bash
-# AI-docs tooling (Python 3.8+)
+# AI-docs tooling (Python 3.15+)
 python -m unittest discover -s tools/ai_docs/tests -p "test_*.py"
 
 # Vault protocol / installer / sync + hooks
 python -m unittest discover -s scripts/tests -p "test_*.py"
 python -m unittest discover -s hooks/tests -p "test_*.py"
 
-# Verified Work Plane + lifecycle (Python 3.11+)
+# Verified Work Plane + lifecycle (Python 3.15+)
 python -m unittest discover -s tests -p "test_*.py"
 
 # Lifecycle non-vacuity and clean-install E2E (CI runs both)

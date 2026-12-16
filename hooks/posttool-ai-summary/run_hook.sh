@@ -11,9 +11,10 @@ STACK_ROOT="$(cd "$SCRIPT_DIR/../.." && pwd)"
 UPDATE_SCRIPT="$STACK_ROOT/tools/ai_docs/update_on_edit.py"
 PYTHON_BIN=""
 
-# Trouver un Python disponible
-for py in python3 python python3.11 python3.10 python3.9 python3.8; do
-    if command -v $py &>/dev/null; then
+# Trouver un Python 3.15+ disponible
+for py in python3 python python3.15; do
+    if command -v "$py" &>/dev/null &&
+       "$py" -c "import sys; sys.exit(0 if sys.version_info >= (3, 15) else 1)" >/dev/null 2>&1; then
         PYTHON_BIN=$py
         break
     fi

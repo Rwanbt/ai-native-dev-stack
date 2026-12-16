@@ -62,7 +62,7 @@ let pythonBin: string | null = null
 async function resolvePython(): Promise<string | null> {
   if (pythonBin !== null) return pythonBin || null
   for (const candidate of ["python3", "python", "py"]) {
-    const probe = await run(candidate, ["-c", "import sys; sys.exit(0 if sys.version_info >= (3, 8) else 1)"])
+    const probe = await run(candidate, ["-c", "import sys; sys.exit(0 if sys.version_info >= (3, 15) else 1)"])
     if (probe.code === 0) {
       pythonBin = candidate
       return candidate

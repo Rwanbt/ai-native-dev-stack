@@ -92,9 +92,9 @@ def _check(name: str, status: str, detail: str, impact: str = "") -> dict:
 
 def _python_check() -> dict:
     version = f"{sys.version_info.major}.{sys.version_info.minor}.{sys.version_info.micro}"
-    if sys.version_info < (3, 11):
+    if sys.version_info < (3, 15):
         return _check("python", FAIL, f"Python {version}",
-                      "the lifecycle CLI requires Python 3.11 or newer")
+                      "the lifecycle CLI requires Python 3.15 or newer")
     return _check("python", OK, f"Python {version}")
 
 
